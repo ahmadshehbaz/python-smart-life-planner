@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Life Planner</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; background: #f5f7f6; color: #1b2620; }
+    h1 { color: #1b4332; margin-bottom: 4px; }
+    .tabs button { padding: 10px 18px; margin-right: 8px; border: none; background: #d8e2dc; cursor: pointer; font-weight: 600; border-radius: 6px; }
+    .tabs button.active { background: #1b4332; color: #fff; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; margin-top: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    .btn { background: #2d6a4f; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 12px; }
+    .btn-secondary { background: #40916c; }
+    .btn-danger { background: #b02a37; }
+    .alert { padding: 12px; border-radius: 6px; margin-top: 12px; background: #eef6f2; border-left: 4px solid #1b4332; }
+    .over { background: #fdecec; border-left-color: #c1121f; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #1b4332; color: #fff; }
+    footer { margin-top: 32px; font-size: 13px; color: #555; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Smart Life Planner</h1>
+  <p>Pakistan Trip Planner &amp; Monthly Budget Manager (Browser LocalStorage Enabled)</p>
+
+  <div class="tabs">
+    <button class="active" onclick="switchTab('trip', this)">1. Pakistan Trip Planner</button>
+    <button onclick="switchTab('budget', this)">2. Monthly Budget Manager</button>
+  </div>
+
+  <!-- MODULE 1: TRIP PLANNER -->
+  <div id="tab-trip" class="card">
+    <h2>Pakistan Trip Planner</h2>
+    <div class="grid">
+      <div><label>Departure City</label><input id="t-dep" value="Sahiwal" /></div>
+      <div>
+        <label>Destination</label>
+        <select id="t-dest">
+          {% for d in destinations %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+        </select>
+      </div>
+      <div><label>Available Budget (PKR)</label><input id="t-budget" type="number" value="80000" /></div>
+      <div><label>Travellers</label><input id="t-travellers" type="number" value="2" /></div>
+      <div><label>Days</label><input id="t-days" type="number" value="3" /></div>
+      <div><label>Nights (0 for day trip)</label><input id="t-nights" type="number" value="2" /></div>
+      <div>
+        <label>Category</label>
+        <select id="t-cat"><option>Budget</option><option selected>Standard</option><option>Premium</option></select>
+      </div>
+      <div>
+        <label>Transport</label>
+        <select id="t-trans"><option>Bus</option><option selected>Shared Van</option><option>Private Car</option><option>4x4 Jeep</option></select>
+      </div>
+      <div>
+        <label>Accommodation</label>
+        <select id="t-acc"><option>Guest House</option><option selected>Standard Hotel</option><option>Resort</option></select>
+      </div>
+    </div>
+    <button class="btn" onclick="calculateTrip()">Calculate &amp; Check Feasibility</button>
+    <button class="btn btn-secondary" onclick="saveTripLocal()">Confirm &amp; Save to LocalStorage</button>
+    <button class="btn" onclick="downloadTripPDF()">Download Confirmed PDF</button>
+
+    <div id="trip-output"></div>
+    <h3>Saved Trips (LocalStorage)</h3>
+    <ul id="saved-trips-list"></ul>
+  </div>
+
+  <!-- MODULE 2: BUDGET MANAGER -->
+  <div id="tab-budget" class="card" style="display:none;">
+    <h2>Monthly Budget Manager</h2>
+    <div class="grid">
+      <div><label>Month</label><input id="b-month" value="November 2026" /></div>
+      <div>
+        <label>Budget Type</label>
+        <select id="b-type"><option>Home &amp; Kitchen</option><option>Personal Finance</option></select>
+      </div>
+      <div><label>Total Available (PKR)</label><input id="b-total" type="number" value="100000" /></div>
+    </div>
+
+    <h3>Add Expense (Saved in LocalStorage)</h3>
+    <div class="grid">
+      <div><label>Category</label><input id="e-cat" placeholder="e.g. Grocery / Education" value="Grocery" /></div>
+      <div><label>Planned Limit (PKR)</label><input id="e-plan" type="number" value="25000" /></div>
+      <div><label>Actual Spent (PKR)</label><input id="e-amt" type="number" value="12000" /></div>
+      <div><label>Description</label><input id="e-desc" value="Monthly supplies" /></div>
+    </div>
+    <button class="btn" onclick="addExpenseLocal()">Add Expense to LocalStorage</button>
+    <button class="btn btn-secondary" onclick="refreshBudgetSummary(false)">Calculate Summary</button>
+    <button class="btn" onclick="downloadBudgetPDF()">Confirm &amp; Download PDF</button>
+    <button class="btn btn-danger" onclick="clearBudgetLocal()">Reset LocalStorage</button>
+
+    <div id="budget-output"></div>
+  </div>
+
+  <footer>
+    Developer: {{ dev_info.developer_name }} | GitHub: @{{ dev_info.github_username }} | {{ dev_info.email }}
+  </footer>
+
+  <script>
+    let latestPlan = null;
+
+    function switchTab(name, btn) {
+      document.getElementById('tab-trip').style.display = name === 'trip' ? 'block' : 'none';
+      document.getElementById('tab-budget').style.display = name === 'budget' ? 'block' : 'none';
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    async function calculateTrip() {
+      const payload = {
+        departure: document.getElementById('t-dep').value,
+        destination: document.getElementById('t-dest').value,
+        budget: document.getElementById('t-budget').value,
+        travellers: document.getElementById('t-travellers').value,
+        days: document.getElementById('t-days').value,
+        nights: document.getElementById('t-nights').value,
+        category: document.getElementById('t-cat').value,
+        transport: document.getElementById('t-trans').value,
+        accommodation: document.getElementById('t-acc').value,
+      };
+      const res = await fetch('/api/plan-trip', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      const out = document.getElementById('trip-output');
+      if (data.status !== 'ok') {
+        out.innerHTML = `<div class="alert over">${data.message}</div>`;
+        return;
+      }
+      latestPlan = data.plan;
+      const bd = latestPlan.breakdown;
+      let html = `<div class="alert ${latestPlan.feasibility_status === 'Over Budget' ? 'over' : ''}">
+        <strong>Status: ${latestPlan.feasibility_status}</strong> | Total Cost: PKR ${bd.total_cost.toLocaleString()}
+        (Per Person: PKR ${bd.cost_per_person.toLocaleString()}) | Rooms: ${bd.required_rooms}
+      </div>`;
+      if (data.optimization) {
+        html += `<h4>Smart Alternatives (Within Budget):</h4><ul>`;
+        data.optimization.alternatives.forEach(a => {
+          html += `<li><strong>[${a.strategy}]</strong> ${a.description} — PKR ${a.total_cost.toLocaleString()}</li>`;
+        });
+        html += `</ul>`;
+      }
+      out.innerHTML = html;
+    }
+
+    function saveTripLocal() {
+      if (!latestPlan) return alert('Calculate a trip first!');
+      const saved = JSON.parse(localStorage.getItem('slp_trips') || '[]');
+      latestPlan.confirmed = true;
+      saved.push(latestPlan);
+      localStorage.setItem('slp_trips', JSON.stringify(saved));
+      renderSavedTrips();
+      alert('Trip saved to browser LocalStorage!');
+    }
+
+    function renderSavedTrips() {
+      const saved = JSON.parse(localStorage.getItem('slp_trips') || '[]');
+      document.getElementById('saved-trips-list').innerHTML = saved.map(t =>
+        `<li>${t.departure_city} → ${t.destination_name} (${t.days}D/${t.nights}N) | Total: PKR ${t.breakdown.total_cost.toLocaleString()}</li>`
+      ).join('');
+    }
+
+    async function downloadTripPDF() {
+      if (!latestPlan) return alert('Calculate a trip first!');
+      const res = await fetch('/api/trip-pdf', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(latestPlan)
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ message: 'PDF generation failed.' }));
+        return alert('Error: ' + err.message);
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `trip_${latestPlan.destination_name}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function addExpenseLocal() {
+      const state = JSON.parse(localStorage.getItem('slp_budget') || '{"planned":{},"expenses":[]}');
+      const cat = document.getElementById('e-cat').value.trim();
+      const planAmt = parseFloat(document.getElementById('e-plan').value || 0);
+      const amt = parseFloat(document.getElementById('e-amt').value || 0);
+      const desc = document.getElementById('e-desc').value.trim();
+      if (!cat || amt <= 0) return alert('Enter valid category and amount.');
+      state.planned[cat] = planAmt;
+      state.expenses.push({ category: cat, amount: amt, description: desc });
+      localStorage.setItem('slp_budget', JSON.stringify(state));
+      refreshBudgetSummary(false);
+    }
+
+    function clearBudgetLocal() {
+      localStorage.removeItem('slp_budget');
+      document.getElementById('budget-output').innerHTML = '';
+      alert('Budget LocalStorage cleared.');
+    }
+
+    async function refreshBudgetSummary(downloadPdf = false) {
+      const state = JSON.parse(localStorage.getItem('slp_budget') || '{"planned":{},"expenses":[]}');
+      const payload = {
+        month: document.getElementById('b-month').value,
+        budget_type: document.getElementById('b-type').value,
+        total_available: document.getElementById('b-total').value,
+        planned: state.planned,
+        expenses: state.expenses,
+        generate_pdf: downloadPdf
+      };
+      const res = await fetch('/api/budget-summary', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+      });
+      if (downloadPdf) {
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ message: 'Budget PDF generation failed.' }));
+          return alert('Error: ' + err.message);
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'monthly_budget_report.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        return;
+      }
+      const data = await res.json();
+      if (data.status !== 'ok') {
+        document.getElementById('budget-output').innerHTML = `<div class="alert over">${data.message}</div>`;
+        return;
+      }
+      const s = data.summary;
+      let rows = s.category_breakdown.map(r =>
+        `<tr><td>${r.category}</td><td>${r.planned}</td><td>${r.actual}</td><td>${r.difference}</td><td>${r.overspent ? 'OVERSPENT' : 'OK'}</td></tr>`
+      ).join('');
+      document.getElementById('budget-output').innerHTML = `
+        <div class="alert ${s.overall_overspent ? 'over' : ''}">
+          Available: PKR ${s.total_available} | Spent: PKR ${s.total_actual} | Savings: PKR ${s.savings} (${s.savings_percentage}%)
+        </div>
+        <table><tr><th>Category</th><th>Planned</th><th>Actual</th><th>Diff</th><th>Status</th></tr>${rows}</table>
+      `;
+    }
+
+    function downloadBudgetPDF() { refreshBudgetSummary(true); }
+    renderSavedTrips();
+  </script>
+</body>
+</html>
