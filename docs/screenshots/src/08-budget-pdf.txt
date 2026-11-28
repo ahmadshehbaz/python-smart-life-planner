@@ -1,0 +1,7 @@
+Export PDF Report
+ 1. Trip report
+ 2. Budget statement
+Choice: 2
+
+Generating PDF ...
+[OK] Saved: reports/budget_2026-11_home_kitchen.pdf  (2 pages)

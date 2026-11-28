@@ -1,0 +1,29 @@
+=== Monthly Budget Manager ===
+Select template:
+ 1. Home & Kitchen
+ 2. Personal Finance
+Choice: 1
+
+Month (YYYY-MM)       : 2026-11
+Total available (PKR) : 80000
+
+Add expense (leave category blank to finish)
+Category : Grocery
+Planned  : 25000
+Actual   : 28500
+Date     : 2026-11-05
+[OK] Expense #1 added
+
+Category : Electricity
+Planned  : 8000
+Actual   : 7200
+Date     : 2026-11-08
+[OK] Expense #2 added
+
+Category : Medical Expenses
+Planned  : 5000
+Actual   : 6500
+Date     : 2026-11-12
+[OK] Expense #3 added
+
+Category :

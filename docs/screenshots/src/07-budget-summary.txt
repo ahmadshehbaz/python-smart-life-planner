@@ -1,0 +1,17 @@
+=== Budget Summary: Home & Kitchen (2026-11) ===
+Category                 Planned        Actual         Diff   Status
+──────────────────────────────────────────────────────────────────────
+Grocery                25,000.00     28,500.00     -3500.00   OVERSPENT
+Electricity             8,000.00      7,200.00      +800.00   OK
+Gas                     3,000.00      2,900.00      +100.00   OK
+Rent                   30,000.00     30,000.00         0.00   OK
+Internet                3,000.00      3,000.00         0.00   OK
+Medical Expenses        5,000.00      6,500.00     -1500.00   OVERSPENT
+Emergency Savings       5,000.00      5,000.00         0.00   OK
+──────────────────────────────────────────────────────────────────────
+Total Available   PKR 80,000.00
+Total Planned     PKR 79,000.00
+Unallocated       PKR 1,000.00
+Total Spent       PKR 83,100.00
+Net Savings       PKR -3,100.00  (-3.88%)
+Overall Status: OVERSPENT by PKR 3,100.00

@@ -1,45 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Smart Life Planner layered architecture" xmlns:c2pa="http://c2pa.org/manifest">
-  <style>
-    .box { fill:#ffffff; stroke:#1b4332; stroke-width:2; rx:10; }
-    .layer { fill:#eef6f2; stroke:#95d5b2; stroke-width:1.5; rx:14; }
-    .t { font-family:Segoe UI, Arial, sans-serif; font-size:14px; fill:#1b2620; text-anchor:middle; }
-    .h { font-family:Segoe UI, Arial, sans-serif; font-size:15px; font-weight:700; fill:#1b4332; }
-    .a { stroke:#2d6a4f; stroke-width:2; marker-end:url(#arr); fill:none; }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img" aria-label="Layered architecture diagram">
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
-    </marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
+    <style>
+      .t{font-family:Segoe UI,Helvetica,Arial,sans-serif}
+      .layer{font-size:15px;font-weight:700;fill:#1f2937}
+      .box{font-size:14px;fill:#111827}
+      .sub{font-size:12px;fill:#4b5563}
+    </style>
   </defs>
-  <rect width="900" height="420" fill="#ffffff"/>
+  <rect width="1000" height="640" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="500" y="36" text-anchor="middle" class="t" font-size="22" font-weight="700" fill="#0f172a">Smart Life Planner - Layered Architecture</text>
 
-  <rect class="layer" x="20" y="15" width="860" height="75"/>
-  <text class="h" x="35" y="35">Presentation Layer</text>
-  <rect class="box" x="120" y="45" width="260" height="35"/><text class="t" x="250" y="68">Web UI (templates/index.html)</text>
-  <rect class="box" x="520" y="45" width="260" height="35"/><text class="t" x="650" y="68">CLI (main.py)</text>
+  <!-- Presentation -->
+  <rect x="30" y="60" width="940" height="100" rx="10" fill="#e0f2fe" stroke="#7dd3fc"/>
+  <text x="46" y="84" class="t layer">PRESENTATION LAYER</text>
+  <rect x="80" y="96" width="380" height="50" rx="8" fill="#fff" stroke="#38bdf8"/>
+  <text x="270" y="118" text-anchor="middle" class="t box">Web Dashboard  (templates/index.html)</text>
+  <text x="270" y="136" text-anchor="middle" class="t sub">responsive UI + browser localStorage</text>
+  <rect x="540" y="96" width="380" height="50" rx="8" fill="#fff" stroke="#38bdf8"/>
+  <text x="730" y="118" text-anchor="middle" class="t box">Interactive CLI  (main.py)</text>
+  <text x="730" y="136" text-anchor="middle" class="t sub">menu-driven terminal interface</text>
 
-  <rect class="layer" x="20" y="110" width="860" height="70"/>
-  <text class="h" x="35" y="130">API Layer</text>
-  <rect class="box" x="320" y="140" width="260" height="32"/><text class="t" x="450" y="161">Flask REST API (app.py)</text>
+  <!-- API -->
+  <rect x="30" y="185" width="940" height="80" rx="10" fill="#dcfce7" stroke="#86efac"/>
+  <text x="46" y="209" class="t layer">API LAYER</text>
+  <rect x="80" y="219" width="840" height="36" rx="8" fill="#fff" stroke="#4ade80"/>
+  <text x="500" y="242" text-anchor="middle" class="t box">Flask REST API (app.py):  /   |   /api/plan-trip   |   /api/trip-pdf   |   /api/budget-summary</text>
 
-  <rect class="layer" x="20" y="200" width="860" height="105"/>
-  <text class="h" x="35" y="220">Service Layer</text>
-  <rect class="box" x="35" y="235" width="155" height="55"/><text class="t" x="112" y="259">TripPlanner</text><text class="t" x="112" y="277">TripCalculator</text>
-  <rect class="box" x="205" y="235" width="155" height="55"/><text class="t" x="282" y="259">Feasibility</text><text class="t" x="282" y="277">Checker</text>
-  <rect class="box" x="375" y="235" width="155" height="55"/><text class="t" x="452" y="259">TripOptimizer</text>
-  <rect class="box" x="545" y="235" width="155" height="55"/><text class="t" x="622" y="259">BudgetManager</text>
-  <rect class="box" x="715" y="235" width="155" height="55"/><text class="t" x="792" y="259">Report</text><text class="t" x="792" y="277">Generator</text>
+  <!-- Services -->
+  <rect x="30" y="290" width="940" height="140" rx="10" fill="#fef9c3" stroke="#fde047"/>
+  <text x="46" y="314" class="t layer">SERVICE LAYER  (business logic)</text>
+  <g class="t box">
+    <rect x="50" y="326" width="140" height="42" rx="8" fill="#fff" stroke="#facc15"/><text x="120" y="352" text-anchor="middle">TripPlanner</text>
+    <rect x="200" y="326" width="140" height="42" rx="8" fill="#fff" stroke="#facc15"/><text x="270" y="352" text-anchor="middle">TripCalculator</text>
+    <rect x="350" y="326" width="160" height="42" rx="8" fill="#fff" stroke="#facc15"/><text x="430" y="352" text-anchor="middle">FeasibilityChecker</text>
+    <rect x="520" y="326" width="140" height="42" rx="8" fill="#fff" stroke="#facc15"/><text x="590" y="352" text-anchor="middle">TripOptimizer</text>
+    <rect x="670" y="326" width="150" height="42" rx="8" fill="#fff" stroke="#facc15"/><text x="745" y="352" text-anchor="middle">BudgetManager</text>
+    <rect x="830" y="326" width="120" height="42" rx="8" fill="#fff" stroke="#facc15"/><text x="890" y="352" text-anchor="middle">ReportService</text>
+  </g>
+  <text x="500" y="400" text-anchor="middle" class="t sub">namedtuple (CostBreakdown)  |  Counter + defaultdict (budget grouping)  |  deque(maxlen=25) audit logs</text>
 
-  <rect class="layer" x="20" y="325" width="860" height="85"/>
-  <text class="h" x="35" y="345">Models &amp; Utilities / Storage</text>
-  <rect class="box" x="35" y="358" width="160" height="40"/><text class="t" x="115" y="383">models/*</text>
-  <rect class="box" x="215" y="358" width="160" height="40"/><text class="t" x="295" y="383">utils/*</text>
-  <rect class="box" x="395" y="358" width="160" height="40"/><text class="t" x="475" y="383">data/*.json</text>
-  <rect class="box" x="575" y="358" width="140" height="40"/><text class="t" x="645" y="383">localStorage</text>
-  <rect class="box" x="735" y="358" width="135" height="40"/><text class="t" x="802" y="383">pdf/ (ReportLab)</text>
+  <!-- Models/Utils/PDF -->
+  <rect x="30" y="455" width="940" height="80" rx="10" fill="#fce7f3" stroke="#f9a8d4"/>
+  <text x="46" y="479" class="t layer">DOMAIN, UTILITIES &amp; OUTPUT</text>
+  <g class="t box">
+    <rect x="50" y="490" width="200" height="34" rx="8" fill="#fff" stroke="#f472b6"/><text x="150" y="512" text-anchor="middle">models/ (Destination, Trip...)</text>
+    <rect x="270" y="490" width="220" height="34" rx="8" fill="#fff" stroke="#f472b6"/><text x="380" y="512" text-anchor="middle">utils/ (validators, data_manager)</text>
+    <rect x="510" y="490" width="220" height="34" rx="8" fill="#fff" stroke="#f472b6"/><text x="620" y="512" text-anchor="middle">pdf/pdf_generator.py (ReportLab)</text>
+    <rect x="750" y="490" width="200" height="34" rx="8" fill="#fff" stroke="#f472b6"/><text x="850" y="512" text-anchor="middle">config/developer.json</text>
+  </g>
 
-  <path class="a" d="M250 80 L400 140"/>
-  <path class="a" d="M650 80 L500 140"/>
-  <path class="a" d="M450 172 L450 235"/>
-  <path class="a" d="M450 290 L450 358"/>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyYzgyZjkwYy0yOGU2LTQwNmEtYWYxYy0yZTc2YjFjY2I3NjgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPZHi3Q7+S8/GIlZr6jN++AAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjMzhhODc4Ny01NmQ5LTRkNjQtOWI0ZS04MzA2MGNmYjQwYjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNohIo6MOD8xv+HCFQgaYdiRQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglMNtp0v2dULO+Q0BcU75qvffXqK64OFvGQwHnL9WKbSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaO1YuR8F9boPH2CvQr8oXEoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINEP/fbgERM/deWurOxMPnQ9D0pjbZZKMAF4A1jtRfUyZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQxoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjJjODJmOTBjLTI4ZTYtNDA2YS1hZjFjLTJlNzZiMWNjYjc2OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjMzZGJkMDdjLTViYTItNGJkOS1hN2JjLTI4Zjc0YTM3ODhmMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCUw22nS/Z1Qs75DQFxTvmq999eorrg4W8ZDAecv1YptKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggJmpFJYUz8pUEz7WrT2dCEbMt741HqH6PvnBXutLCMEGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggXgvcGw2gw8szj22HTQBxh/rXzxZFAqd2E40vP0+xi+Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQP+kUfStUejyrreUxSpwomOp/x1XRJScRhnLIheaVG69BJvhEw9yxYZBiGmx16gjQ1rGL1+pqZIzbmheRXUXC0M=</c2pa:manifest></metadata></svg>
+  <!-- Storage -->
+  <rect x="30" y="560" width="940" height="60" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+  <text x="46" y="584" class="t layer">STORAGE</text>
+  <g class="t box">
+    <rect x="160" y="574" width="230" height="34" rx="8" fill="#fff" stroke="#a78bfa"/><text x="275" y="596" text-anchor="middle">Browser localStorage</text>
+    <rect x="410" y="574" width="280" height="34" rx="8" fill="#fff" stroke="#a78bfa"/><text x="550" y="596" text-anchor="middle">data/*.json  (atomic writes)</text>
+    <rect x="710" y="574" width="230" height="34" rx="8" fill="#fff" stroke="#a78bfa"/><text x="825" y="596" text-anchor="middle">reports/*.pdf</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#6b7280" stroke-width="2" marker-end="url(#ar)" fill="none">
+    <line x1="270" y1="146" x2="270" y2="219"/>
+    <line x1="500" y1="255" x2="500" y2="326"/>
+    <line x1="730" y1="146" x2="730" y2="326" stroke-dasharray="5 4"/>
+    <line x1="500" y1="430" x2="500" y2="490"/>
+    <line x1="500" y1="535" x2="500" y2="574"/>
+  </g>
+</svg>

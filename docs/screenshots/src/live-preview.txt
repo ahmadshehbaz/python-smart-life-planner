@@ -1,0 +1,33 @@
+$ python main.py
+
+╔══════════════════════════════════════════════╗
+║          SMART LIFE PLANNER  -  CLI          ║
+╠══════════════════════════════════════════════╣
+║  1. Plan a Pakistan Trip                     ║
+║  2. Modify Draft Trip                        ║
+║  3. Confirm & Save Trip                      ║
+║  4. View Saved Trips                         ║
+║  5. Monthly Budget Manager                   ║
+║  6. Export PDF Report                        ║
+║  0. Exit                                     ║
+╚══════════════════════════════════════════════╝
+Enter your choice: 1
+
+Departure city      : Lahore
+Destination         : Hunza
+Travellers          : 4
+Days / Nights       : 5 / 4
+Service tier        : Standard
+Transport           : Private Car
+Accommodation       : Standard Hotel
+Available budget    : PKR 150000
+
+Total Cost          PKR 184,800.00
+Status: Over Budget  (short by PKR 34,800.00)
+
+Smart Alternatives (Within Budget)
+ 1. [Increase Budget]     Raise budget to PKR 184,800.00 (+34,800.00)
+ 2. [Reduce Travellers]   2 travellers            -> PKR 125,400.00
+ 3. [Reduce Duration]     3 days / 2 nights       -> PKR 140,800.00
+ 4. [Adjust Preferences]  Guest House stay        -> PKR 145,200.00
+ 5. [Change Destination]  Naran (Standard, Car)   -> PKR 139,700.00
