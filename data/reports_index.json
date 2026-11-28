@@ -1,0 +1,37 @@
+[
+  {
+    "report_id": "RPT-TRIP-202611241732417852",
+    "type": "Trip Plan",
+    "title": "Swat (4D/3N)",
+    "file_path": "reports\\trip_plan_RPT-TRIP-202611241732417852_20261124_173241.pdf",
+    "generated_at": "2026-11-24 17:32:41"
+  },
+  {
+    "report_id": "RPT-TRIP-202611241735141788",
+    "type": "Trip Plan",
+    "title": "Swat (4D/3N)",
+    "file_path": "reports\\trip_plan_RPT-TRIP-202611241735141788_20261124_173514.pdf",
+    "generated_at": "2026-11-24 17:35:14"
+  },
+  {
+    "report_id": "RPT-TRIP-202611260956109758",
+    "type": "Trip Plan",
+    "title": "Murree (3D/2N)",
+    "file_path": "C:\\Users\\Ismail Toor\\Desktop\\Smart trip planner Web\\reports\\trip_plan_RPT-TRIP-202611260956109758_20261126_095610.pdf",
+    "generated_at": "2026-11-26 09:56:10"
+  },
+  {
+    "report_id": "RPT-TRIP-202611260958317223",
+    "type": "Trip Plan",
+    "title": "Swat (3D/0N)",
+    "file_path": "C:\\Users\\Ismail Toor\\Desktop\\Smart trip planner Web\\reports\\trip_plan_RPT-TRIP-202611260958317223_20261126_095831.pdf",
+    "generated_at": "2026-11-26 09:58:31"
+  },
+  {
+    "report_id": "RPT-BUD-202611272216506140",
+    "type": "Monthly Budget",
+    "title": "November 2026 (Home & Kitchen)",
+    "file_path": "C:\\Users\\Ismail Toor\\Desktop\\Smart trip planner Web UI\\reports\\monthly_budget_RPT-BUD-202611272216506140_20261127_221650.pdf",
+    "generated_at": "2026-11-27 22:16:50"
+  }
+]
