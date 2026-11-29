@@ -1,8 +1,0 @@
-Export PDF Report
- 1. Trip report
- 2. Budget statement
-Choice: 1
-Select trip #: 1
-
-Generating PDF ...
-[OK] Saved: reports/trip_murree_20261128.pdf  (2 pages)

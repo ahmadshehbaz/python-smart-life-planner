@@ -1,7 +1,0 @@
-=== Saved Trips ===
- #  Destination  Travellers  Days/Nights  Total Cost       Status
-────────────────────────────────────────────────────────────────────────
- 1  Murree       4           3 / 2        PKR 68,200.00    Within Budget [CONFIRMED]
- 2  Naran        4           5 / 4        PKR 139,700.00   Within Budget [CONFIRMED]
-────────────────────────────────────────────────────────────────────────
-Total confirmed trips: 2
