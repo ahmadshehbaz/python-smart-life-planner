@@ -98,8 +98,6 @@ Planning domestic tours across Pakistan and managing monthly expenses often fail
 | PDF generation | `pdf/pdf_generator.py` (ReportLab) | Export trip and budget reports | Shareable, printable output |
 | Unit testing | `tests/` with Pytest | Verify each module independently | Regression safety |
 
-> 🔎 **Verify before submitting:** file and class names above are taken from the project description; confirm each against your source files.
-
 ---
 
 <a id="live-preview"></a>
@@ -663,5 +661,4 @@ Replace this section with real output copied from the app or terminal. Do not us
 [⬆ Back to top](#top)
 
 </div>
-#   p y t h o n - s m a r t - l i f e - p l a n n e r  
- 
+#
