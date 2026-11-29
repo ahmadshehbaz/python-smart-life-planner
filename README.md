@@ -663,3 +663,5 @@ Replace this section with real output copied from the app or terminal. Do not us
 [⬆ Back to top](#top)
 
 </div>
+#   p y t h o n - s m a r t - l i f e - p l a n n e r  
+ 
